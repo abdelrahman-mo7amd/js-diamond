@@ -1,0 +1,15 @@
+{
+  "name": "diamond-price-predictor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Diamond price appraisal tool — a LightGBM model ported to plain JavaScript and served as Vercel serverless functions.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "devDependencies": {
+    "vercel": "^37.0.0"
+  }
+}

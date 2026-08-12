@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamond Appraisal Co. — Price Ledger</title>
+<meta name="description" content="Enter a stone's 4Cs and proportions, get a modeled market appraisal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sheet">
+
+  <header class="letterhead">
+    <svg class="crest" viewBox="0 0 64 64" aria-hidden="true">
+      <polygon points="32,4 50,20 44,24 20,24 14,20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      <polygon points="14,20 20,24 44,24 50,20 60,26 32,60 4,26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      <line x1="20" y1="24" x2="32" y2="60" stroke="currentColor" stroke-width="1"/>
+      <line x1="44" y1="24" x2="32" y2="60" stroke="currentColor" stroke-width="1"/>
+      <line x1="32" y1="4" x2="20" y2="24" stroke="currentColor" stroke-width="1"/>
+      <line x1="32" y1="4" x2="44" y2="24" stroke="currentColor" stroke-width="1"/>
+      <line x1="14" y1="20" x2="4" y2="26" stroke="currentColor" stroke-width="1"/>
+      <line x1="50" y1="20" x2="60" y2="26" stroke="currentColor" stroke-width="1"/>
+    </svg>
+    <p class="eyebrow">Diamond Appraisal Co. &middot; Est. Market Value Ledger</p>
+    <h1>What is this stone worth?</h1>
+    <p class="lede">Fill in the 4Cs and its proportions below. The model behind this page studied 43,152 graded diamonds and appraises yours the same way — no salesroom required.</p>
+    <p class="report-no" id="report-no">Report No. — · Model warming up</p>
+  </header>
+
+  <main class="ledger">
+
+    <section class="card spec-card" aria-labelledby="spec-heading">
+      <h2 id="spec-heading" class="card-kicker">Specification Ledger</h2>
+
+      <div class="field-row">
+        <div class="field-num">01</div>
+        <div class="field-body">
+          <label for="sl-carat">Carat weight <span class="hint">0.20 – 5.00 ct</span></label>
+          <div class="slider-row">
+            <input type="range" id="sl-carat" min="0.2" max="5.0" step="0.01" value="1.00">
+            <span class="slider-readout" id="sl-val">1.00 ct</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-num">02</div>
+        <div class="field-body">
+          <label>Cut grade</label>
+          <div class="pillset" id="pills-cut" data-field="cut"></div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-num">03</div>
+        <div class="field-body">
+          <label>Color grade <span class="hint">D reads colorless, J reads warmest</span></label>
+          <div class="pillset" id="pills-color" data-field="color"></div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-num">04</div>
+        <div class="field-body">
+          <label>Clarity grade <span class="hint">IF is flawless, I1 shows inclusions</span></label>
+          <div class="pillset" id="pills-clarity" data-field="clarity"></div>
+        </div>
+      </div>
+
+      <hr class="rule">
+
+      <div class="field-row">
+        <div class="field-num">05</div>
+        <div class="field-body">
+          <label>Proportions</label>
+          <div class="g2">
+            <div class="subfield">
+              <label for="depth">Depth <span class="hint">40–85%</span></label>
+              <input type="number" id="depth" value="61.5" min="40" max="85" step="0.1">
+            </div>
+            <div class="subfield">
+              <label for="table">Table <span class="hint">40–100%</span></label>
+              <input type="number" id="table" value="55.0" min="40" max="100" step="0.1">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-num">06</div>
+        <div class="field-body">
+          <label>Dimensions <span class="hint">millimeters, as measured across the girdle</span></label>
+          <div class="g3">
+            <div class="subfield">
+              <label for="x">X · length</label>
+              <input type="number" id="x" value="6.43" min="0.1" max="25" step="0.01">
+            </div>
+            <div class="subfield">
+              <label for="y">Y · width</label>
+              <input type="number" id="y" value="6.40" min="0.1" max="25" step="0.01">
+            </div>
+            <div class="subfield">
+              <label for="z">Z · depth</label>
+              <input type="number" id="z" value="4.00" min="0.1" max="25" step="0.01">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="appraise-btn" id="btn" type="button">
+        <span class="spin" id="spin" hidden></span>
+        <span id="btn-txt">Appraise this stone</span>
+      </button>
+
+      <p class="err" id="err" role="alert" hidden></p>
+
+      <hr class="rule">
+
+      <details class="reference">
+        <summary>Grading quick reference</summary>
+        <table class="ref-table">
+          <tr><td>Cut</td><td>Fair &rarr; Good &rarr; Very Good &rarr; Premium &rarr; Ideal</td></tr>
+          <tr><td>Color</td><td>J (tinted) &rarr; D (colorless)</td></tr>
+          <tr><td>Clarity</td><td>I1 (visible inclusions) &rarr; IF (internally flawless)</td></tr>
+          <tr><td>Carat</td><td>1 ct = 0.2 g. Weight is the single biggest price driver.</td></tr>
+        </table>
+      </details>
+    </section>
+
+    <section class="card seal-card" aria-live="polite">
+      <h2 class="card-kicker">Appraisal</h2>
+
+      <div class="seal-empty" id="ph">
+        <svg viewBox="0 0 120 120" class="seal-empty-mark" aria-hidden="true">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"/>
+          <polygon points="60,38 78,52 73,56 47,56 42,52" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          <polygon points="42,52 47,56 73,56 78,52 88,58 60,92 32,58" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        </svg>
+        <p>Complete the ledger, then appraise the stone.<br>Your estimate will be stamped here.</p>
+      </div>
+
+      <div class="seal-result" id="res" hidden>
+
+        <div class="seal-stamp" id="stamp">
+          <svg viewBox="0 0 200 200" class="stamp-ring" aria-hidden="true">
+            <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="1"/>
+            <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="1"/>
+            <path id="ring-text-path" d="M 100,14 A 86,86 0 1 1 99.9,14" fill="none"/>
+            <text font-size="9.2" letter-spacing="3" fill="currentColor">
+              <textPath href="#ring-text-path" startOffset="2%">ESTIMATED MARKET VALUE &middot; MODEL-GENERATED APPRAISAL &middot;</textPath>
+            </text>
+          </svg>
+          <div class="stamp-center">
+            <p class="stamp-price" id="pv">$0</p>
+            <p class="stamp-range">between <b id="p-lo">$0</b> and <b id="p-hi">$0</b></p>
+          </div>
+        </div>
+
+        <hr class="rule">
+
+        <div class="grade-profile">
+          <p class="card-kicker small">Quality profile</p>
+          <div class="grade-row">
+            <span class="grade-key">Cut</span>
+            <div class="grade-track"><div class="grade-fill" id="b-cut"></div></div>
+            <span class="grade-val" id="v-cut">–</span>
+          </div>
+          <div class="grade-row">
+            <span class="grade-key">Color</span>
+            <div class="grade-track"><div class="grade-fill" id="b-col"></div></div>
+            <span class="grade-val" id="v-col">–</span>
+          </div>
+          <div class="grade-row">
+            <span class="grade-key">Clarity</span>
+            <div class="grade-track"><div class="grade-fill" id="b-cla"></div></div>
+            <span class="grade-val" id="v-cla">–</span>
+          </div>
+        </div>
+
+        <hr class="rule">
+
+        <div class="stat-grid">
+          <div class="stat">
+            <p class="stat-label">Carat appraised</p>
+            <p class="stat-value" id="s-ct">–</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Stone volume</p>
+            <p class="stat-value" id="s-vol">–</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Model fit (R&sup2;)</p>
+            <p class="stat-value" id="s-r2">–</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Typical miss</p>
+            <p class="stat-value" id="s-mae">–</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="signature">
+        Appraised by <strong id="foot-model">LightGBM</strong>, trained on <strong>53,940</strong> graded diamonds. Not a formal valuation — treat it as a starting point for negotiation.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    <p>Model and inference run entirely as JavaScript — <a href="https://vercel.com" target="_blank" rel="noopener">deployed on Vercel</a>, no Python at request time.</p>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
