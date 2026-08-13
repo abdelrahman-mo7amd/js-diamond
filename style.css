@@ -1,123 +1,145 @@
 /* ---------------------------------------------------------------
-   Diamond Appraisal Co. — a price ledger styled like a gemological
-   report: hairline rules, a numbered specification list, a wax-seal
-   stamp for the result. Warm paper, brass ink, deep emerald accent.
+   Diamond Appraisal Co.
+   Styled like an actual instrument panel on a jeweler's bench,
+   not a web form: brass toggle tokens, a pressed keycap button,
+   a dial-style slider, felt-lined trays for the cards. Chunky on
+   purpose, imperfect on purpose.
    ------------------------------------------------------------- */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 
 :root {
-  --paper: #F5EFE0;
-  --paper-raised: #FBF7EC;
-  --panel: #EFE7D2;
-  --ink: #211F17;
-  --ink-soft: #5B5747;
-  --ink-faint: #94907C;
-  --rule: #CDBE9C;
-  --rule-soft: #DED2B3;
-  --brass: #8C6A25;
-  --brass-deep: #6E5219;
-  --brass-soft: #EDE0BC;
-  --emerald: #2C5044;
-  --emerald-soft: #DEE8DF;
-  --clay: #8A3A28;
-  --clay-soft: #F1DFD7;
+  /* given palette */
+  --dark-khaki: #454426;
+  --dusty-olive: #767143;
+  --dark-goldenrod: #9b802e;
+  --carbon-black: #1d2228;
+  --graphite: #2a2e2f;
+  --iron-grey: #3c4648;
+  --charcoal-blue: #344457;
+  --pale-amber: #eedf69;
 
-  --serif: 'Fraunces', ui-serif, Georgia, serif;
-  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  /* neutrals mixed from the palette, needed for text on dark panels */
+  --bone: #e9e5d3;
+  --bone-dim: #b6b09a;
+  --bone-faint: #7c7a68;
+  --line: #454f4e;
+  --line-soft: #363e3e;
 
-  --radius: 3px;
-  --shadow-card: 0 1px 0 rgba(33,31,23,0.05), 0 10px 24px -14px rgba(33,31,23,0.28);
+  --rust: #8a4a34;
+  --rust-bg: #362923;
+
+  /* brass gradient stops, used on active tokens and the button */
+  --brass-hi: #c7a94f;
+  --brass-lo: #7c6423;
+
+  --display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --radius: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 0 rgba(0,0,0,0.2), 0 24px 48px -26px rgba(0,0,0,0.65);
 }
 
 body {
   margin: 0;
   background:
-    radial-gradient(1200px 600px at 15% -10%, rgba(140,106,37,0.07), transparent 60%),
-    var(--paper);
-  color: var(--ink);
-  font-family: var(--sans);
+    radial-gradient(900px 500px at 10% -8%, rgba(155,128,46,0.14), transparent 60%),
+    radial-gradient(700px 500px at 100% 0%, rgba(52,68,87,0.35), transparent 55%),
+    var(--carbon-black);
+  color: var(--bone);
+  font-family: var(--body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
-/* faint paper grain */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.5;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.13  0 0 0 0 0.12  0 0 0 0 0.09  0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 .sheet {
   position: relative;
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 3.5rem 1.5rem 4rem;
+  padding: 4rem 1.5rem 4.5rem;
 }
 
 /* ---------------- Letterhead ---------------- */
 
 .letterhead {
-  text-align: center;
-  max-width: 620px;
-  margin: 0 auto 2.75rem;
+  text-align: left;
+  max-width: 640px;
+  margin: 0 auto 3rem;
 }
 
-.crest {
-  width: 40px;
-  height: 40px;
-  color: var(--brass);
-  margin-bottom: 1rem;
+.mark {
+  width: 36px;
+  height: 36px;
+  color: var(--pale-amber);
+  margin-bottom: 1.2rem;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 3px 8px rgba(238,223,105,0.25));
 }
 
 .eyebrow {
-  margin: 0 0 0.9rem;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
+  margin: 0 0 0.85rem;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--brass-deep);
+  color: var(--dark-goldenrod);
 }
 
 h1 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(2rem, 4.4vw, 2.9rem);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  margin: 0 0 0.9rem;
-  color: var(--ink);
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  margin: 0 0 1rem;
+  color: var(--bone);
 }
 
 .lede {
-  margin: 0 0 1.1rem;
-  color: var(--ink-soft);
+  margin: 0 0 1.4rem;
+  color: var(--bone-dim);
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: 1.65;
+  max-width: 54ch;
 }
 
+/* the report line reads like a ticket stub torn off the pad,
+   not a status row, so it gets its own dashed little chip */
 .report-no {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   margin: 0;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-faint);
-  border-top: 1px solid var(--rule);
-  padding-top: 0.7rem;
+  font-size: 0.76rem;
+  color: var(--bone-faint);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 1rem 0.5rem 0.7rem;
+  font-variant-numeric: tabular-nums;
+  background: rgba(0,0,0,0.15);
+}
+.report-no .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dusty-olive);
+  flex: none;
+}
+.report-no.live .dot {
+  background: var(--pale-amber);
+  box-shadow: 0 0 0 4px rgba(238,223,105,0.16);
 }
 
 /* ---------------- Ledger layout ---------------- */
 
 .ledger {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 1.1fr 0.9fr;
   gap: 1.5rem;
   align-items: start;
 }
@@ -126,233 +148,286 @@ h1 {
   .ledger { grid-template-columns: 1fr; }
 }
 
+/* cards read like felt-lined trays: a soft inner shadow along the
+   edges instead of a flat stroke, and a generous rounded frame */
 .card {
-  background: var(--paper-raised);
-  border: 1px solid var(--rule);
+  position: relative;
+  background: var(--graphite);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-card);
-  padding: 1.9rem 1.9rem 2rem;
+  box-shadow:
+    var(--shadow-card),
+    inset 0 1px 0 rgba(255,255,255,0.035),
+    inset 0 0 46px rgba(0,0,0,0.28);
+  padding: 2.5rem 2.25rem 2.6rem;
 }
 
 .card-kicker {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--brass-deep);
-  margin: 0 0 1.5rem;
-  padding-bottom: 0.9rem;
-  border-bottom: 1px solid var(--rule);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--bone);
+  margin: 0 0 0.3rem;
 }
-.card-kicker.small { margin-bottom: 0.9rem; padding-bottom: 0; border-bottom: none; }
-
-/* ---------------- Field rows ---------------- */
-
-.field-row {
-  display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
+.card-sub {
+  margin: 0 0 2rem;
+  font-size: 0.82rem;
+  color: var(--bone-faint);
 }
 
-.field-num {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--ink-faint);
-  padding-top: 0.2rem;
-}
+/* ---------------- Field groups ---------------- */
 
-.field-body label {
+.field-group + .field-group { margin-top: 2.3rem; padding-top: 2.3rem; border-top: 1px dashed var(--line-soft); }
+
+.field {
+  margin-bottom: 1.85rem;
+}
+.field:last-child { margin-bottom: 0; }
+
+.field label {
   display: block;
   font-size: 0.86rem;
   font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 0.55rem;
+  color: var(--bone);
+  margin-bottom: 0.75rem;
 }
 
 .hint {
   font-weight: 400;
-  color: var(--ink-faint);
+  color: var(--bone-faint);
   font-size: 0.78rem;
 }
 
 .slider-row {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 1.1rem;
 }
 
+/* the carat slider is built to feel like a dial on a scale: a
+   deep grooved channel, tick marks scored across it, and a fat
+   brass knob you could actually turn */
 input[type="range"] {
   flex: 1;
   -webkit-appearance: none;
   appearance: none;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--rule);
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(0,0,0,0.5) 0, rgba(0,0,0,0.5) 1.5px,
+      transparent 1.5px, transparent calc(100% / 24)),
+    var(--carbon-black);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.55), inset 0 -1px 0 rgba(255,255,255,0.03);
   outline-offset: 6px;
 }
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: var(--paper-raised);
-  border: 2px solid var(--brass);
+  margin-top: 0;
   cursor: pointer;
+  background: radial-gradient(circle at 34% 30%, var(--brass-hi), var(--dark-goldenrod) 55%, var(--brass-lo) 100%);
+  border: 3px solid var(--carbon-black);
+  box-shadow: 0 3px 0 rgba(0,0,0,0.35), 0 6px 14px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(0,0,0,0.25);
 }
 input[type="range"]::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: var(--paper-raised);
-  border: 2px solid var(--brass);
   cursor: pointer;
+  background: radial-gradient(circle at 34% 30%, var(--brass-hi), var(--dark-goldenrod) 55%, var(--brass-lo) 100%);
+  border: 3px solid var(--carbon-black);
+  box-shadow: 0 3px 0 rgba(0,0,0,0.35), 0 6px 14px rgba(0,0,0,0.4);
 }
 
 .slider-readout {
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  color: var(--emerald);
-  min-width: 4.6em;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--pale-amber);
+  min-width: 4.8em;
   text-align: right;
 }
 
 .pillset {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.6rem;
 }
 
+/* grade pills act like little tags punched from brass: carved
+   in when off, popped up and lit when picked */
 .pill {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  padding: 0.4rem 0.7rem;
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--ink-soft);
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 0.83rem;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--carbon-black);
+  color: var(--bone-dim);
   cursor: pointer;
-  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.5), inset 0 -1px 0 rgba(255,255,255,0.02);
+  transition: box-shadow 0.14s ease, color 0.14s ease, background 0.14s ease, transform 0.1s ease;
 }
-.pill:hover { border-color: var(--brass); color: var(--ink); }
+.pill:hover { color: var(--bone); border-color: var(--dusty-olive); }
 .pill.active {
-  background: var(--emerald);
-  border-color: var(--emerald);
-  color: var(--paper-raised);
+  background: linear-gradient(180deg, var(--brass-hi), var(--dark-goldenrod));
+  border-color: var(--brass-lo);
+  color: var(--carbon-black);
+  font-weight: 600;
+  box-shadow: 0 3px 0 var(--brass-lo), 0 6px 12px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.35);
+  transform: translateY(-2px);
 }
+.pill:active { transform: translateY(0); }
 .pill:focus-visible,
 input:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--brass);
-  outline-offset: 2px;
+  outline: 2px solid var(--pale-amber);
+  outline-offset: 3px;
 }
 
-.rule {
-  border: none;
-  border-top: 1px solid var(--rule-soft);
-  margin: 1.6rem 0;
-}
-
-.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.7rem; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; }
 
 .subfield label {
   font-weight: 500;
-  font-size: 0.75rem;
-  color: var(--ink-soft);
-  margin-bottom: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--bone-dim);
+  margin-bottom: 0.45rem;
 }
 
+/* number fields sit like a slot cut into the panel, not a flat box */
 input[type="number"] {
   width: 100%;
-  font-family: var(--mono);
-  font-size: 0.9rem;
-  padding: 0.55rem 0.6rem;
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-  background: var(--paper);
-  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--carbon-black);
+  color: var(--bone);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
 }
-input[type="number"]:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+input[type="number"]:focus-visible { outline: 2px solid var(--pale-amber); outline-offset: 1px; }
 
 /* ---------------- Button ---------------- */
 
+/* a real push-button: a solid brass base sitting under the cap,
+   the cap drops onto it on press instead of just dimming */
 .appraise-btn {
   width: 100%;
-  margin-top: 0.4rem;
-  padding: 0.85rem 1rem;
-  font-family: var(--sans);
+  margin-top: 2.4rem;
+  padding: 1.15rem 1.5rem;
+  font-family: var(--display);
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.98rem;
   letter-spacing: 0.01em;
-  color: var(--paper-raised);
-  background: var(--emerald);
-  border: 1px solid var(--emerald);
-  border-radius: 2px;
+  color: var(--carbon-black);
+  background: linear-gradient(180deg, var(--brass-hi), var(--pale-amber));
+  border: none;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  transition: background 0.12s ease, transform 0.05s ease;
+  gap: 0.65rem;
+  box-shadow: 0 6px 0 var(--brass-lo), 0 14px 26px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.4);
+  transform: translateY(0);
+  transition: transform 0.09s ease, box-shadow 0.09s ease, background 0.15s ease;
 }
-.appraise-btn:hover { background: #234339; }
-.appraise-btn:active { transform: translateY(1px); }
-.appraise-btn:disabled { opacity: 0.6; cursor: progress; }
+.appraise-btn:hover { background: linear-gradient(180deg, #d6b95a, var(--pale-amber)); }
+.appraise-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 var(--brass-lo), 0 6px 14px -6px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.appraise-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: translateY(0);
+}
 
 .spin {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
-  border: 2px solid rgba(245,239,224,0.35);
-  border-top-color: var(--paper-raised);
+  border: 2px solid rgba(29,34,40,0.3);
+  border-top-color: var(--carbon-black);
   animation: spin 0.7s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .err {
-  margin-top: 0.9rem;
-  padding: 0.7rem 0.85rem;
-  background: var(--clay-soft);
-  border: 1px solid var(--clay);
-  color: var(--clay);
-  border-radius: 2px;
+  margin-top: 1rem;
+  padding: 0.85rem 1.05rem;
+  background: var(--rust-bg);
+  border: 1px solid var(--rust);
+  color: #d9a488;
+  border-radius: var(--radius-md);
   font-size: 0.83rem;
 }
 
 /* ---------------- Reference ---------------- */
 
+.reference { margin-top: 2.3rem; padding-top: 2.3rem; border-top: 1px dashed var(--line-soft); }
+
 .reference summary {
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  color: var(--brass-deep);
+  color: var(--bone);
   list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.1rem;
+  border-radius: var(--radius-md);
+  transition: background 0.12s ease;
 }
+.reference summary:hover { background: rgba(255,255,255,0.03); }
 .reference summary::-webkit-details-marker { display: none; }
-.reference summary::before { content: '＋ '; }
-.reference[open] summary::before { content: '－ '; }
+.reference summary::before {
+  content: '+';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  background: var(--carbon-black);
+  border: 1px solid var(--line);
+  color: var(--dark-goldenrod);
+  font-weight: 700;
+  flex: none;
+}
+.reference[open] summary::before { content: '\2212'; }
 
 .ref-table {
-  margin-top: 0.9rem;
+  margin-top: 1.1rem;
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
 }
 .ref-table td {
-  padding: 0.4rem 0.5rem 0.4rem 0;
+  padding: 0.55rem 0.5rem 0.55rem 0;
   vertical-align: top;
-  border-top: 1px solid var(--rule-soft);
+  border-top: 1px dashed var(--line-soft);
+  color: var(--bone-dim);
 }
 .ref-table td:first-child {
-  font-family: var(--mono);
-  color: var(--ink-faint);
+  font-weight: 600;
+  color: var(--bone);
   white-space: nowrap;
   width: 5.5em;
 }
 
-/* ---------------- Seal card ---------------- */
+/* ---------------- Result card ---------------- */
 
 .seal-card { display: flex; flex-direction: column; min-height: 100%; }
 
@@ -363,118 +438,151 @@ input[type="number"]:focus-visible { outline: 2px solid var(--brass); outline-of
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2.5rem 1rem;
-  color: var(--ink-faint);
-  gap: 1rem;
+  padding: 3rem 1rem;
+  color: var(--bone-faint);
+  gap: 1.2rem;
 }
-.seal-empty-mark { width: 84px; height: 84px; color: var(--rule); }
-.seal-empty p { margin: 0; font-size: 0.86rem; line-height: 1.5; }
+.seal-empty-mark { width: 60px; height: 60px; color: var(--iron-grey); transform: rotate(-4deg); }
+.seal-empty p { margin: 0; font-size: 0.86rem; line-height: 1.55; max-width: 26ch; }
 
 .seal-result { flex: 1; }
 
-.seal-stamp {
+/* the price plate carries a hand-stamped ring, slightly off
+   true, rather than a perfectly centered decorative border */
+.price-plate {
   position: relative;
-  width: 208px;
-  height: 208px;
-  margin: 0.5rem auto 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--emerald);
-  animation: stamp-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: var(--radius-lg);
+  padding: 2.4rem 1.6rem;
+  margin: 0 0 2rem;
+  text-align: center;
+  background:
+    radial-gradient(160px 110px at 50% 12%, rgba(238,223,105,0.18), transparent 70%),
+    var(--carbon-black);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+  animation: plate-in 0.4s ease;
+}
+.price-plate::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1.5px dashed var(--dusty-olive);
+  border-radius: calc(var(--radius-lg) - 6px);
+  opacity: 0.45;
+  transform: rotate(-1deg);
+  pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .seal-stamp { animation: none; }
+  .price-plate { animation: none; }
 }
-@keyframes stamp-in {
-  0% { opacity: 0; transform: scale(1.3) rotate(-8deg); }
-  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+@keyframes plate-in {
+  0% { opacity: 0; transform: translateY(6px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.stamp-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
-.stamp-ring text { font-family: var(--mono); fill: var(--brass); }
+.facet {
+  width: 22px;
+  height: 22px;
+  margin: 0 auto 1rem;
+  color: var(--dark-goldenrod);
+  transform: rotate(-8deg);
+}
 
-.stamp-center { text-align: center; }
 .stamp-price {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 600;
-  font-size: 2.15rem;
+  font-size: 2.45rem;
   margin: 0;
-  color: var(--emerald);
+  color: var(--pale-amber);
   letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
 }
 .stamp-range {
-  margin: 0.35rem 0 0;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--ink-soft);
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: var(--bone-dim);
+  font-variant-numeric: tabular-nums;
 }
-.stamp-range b { color: var(--ink); }
+.stamp-range b { color: var(--bone); font-weight: 600; }
 
 .grade-profile { margin-bottom: 0; }
 .grade-row {
   display: grid;
-  grid-template-columns: 3.6em 1fr 2.4em;
+  grid-template-columns: 3.6em 1fr 2.6em;
   align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 0.6rem;
+  gap: 0.8rem;
+  margin-bottom: 0.75rem;
 }
-.grade-key { font-size: 0.78rem; color: var(--ink-soft); }
+.grade-key { font-size: 0.8rem; color: var(--bone-dim); }
 .grade-track {
-  height: 5px;
-  background: var(--panel);
-  border-radius: 3px;
+  height: 9px;
+  background: var(--carbon-black);
+  border-radius: var(--radius-pill);
   overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.55);
 }
 .grade-fill {
   height: 100%;
   width: 0%;
-  background: var(--brass);
+  background: linear-gradient(90deg, var(--dark-khaki), var(--dark-goldenrod) 65%, var(--pale-amber));
+  border-radius: var(--radius-pill);
   transition: width 0.5s ease;
 }
 .grade-val {
-  font-family: var(--mono);
-  font-size: 0.76rem;
+  font-family: var(--display);
+  font-size: 0.8rem;
   text-align: right;
-  color: var(--ink);
+  color: var(--bone);
+  font-weight: 600;
 }
+
+.rule { border: none; border-top: 1px dashed var(--line-soft); margin: 1.9rem 0; }
 
 .stat-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem 1.2rem;
+  gap: 1.3rem 1.3rem;
 }
 .stat-label {
-  margin: 0 0 0.25rem;
-  font-size: 0.72rem;
-  color: var(--ink-faint);
+  margin: 0 0 0.3rem;
+  font-size: 0.74rem;
+  color: var(--bone-faint);
 }
 .stat-value {
   margin: 0;
-  font-family: var(--mono);
-  font-size: 0.98rem;
-  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--bone);
+  font-variant-numeric: tabular-nums;
 }
 
+/* the "signature" is written like an actual sign-off, not a
+   footnote: a slight italic, set apart above by a short rule */
 .signature {
-  margin: 1.6rem 0 0;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--rule-soft);
-  font-size: 0.76rem;
-  line-height: 1.55;
-  color: var(--ink-faint);
+  margin: 1.9rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--line-soft);
+  font-size: 0.79rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--bone-faint);
 }
-.signature strong { color: var(--ink-soft); }
+.signature strong { color: var(--bone-dim); font-style: normal; }
 
 /* ---------------- Footer ---------------- */
 
 .colophon {
-  text-align: center;
+  text-align: left;
   margin-top: 2.5rem;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
 }
 .colophon p {
   margin: 0;
-  font-size: 0.76rem;
-  color: var(--ink-faint);
+  font-size: 0.78rem;
+  color: var(--bone-faint);
 }
-.colophon a { color: var(--brass-deep); }
+.colophon a { color: var(--dark-goldenrod); text-decoration: none; }
+.colophon a:hover { text-decoration: underline; }

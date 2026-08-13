@@ -1,4 +1,4 @@
-// Diamond Appraisal Co. — frontend
+// Diamond Appraisal Co., frontend
 // Talks to the JS API at /api/*. No build step, no framework.
 
 const FALLBACK_OPTIONS = {
@@ -46,12 +46,12 @@ async function loadOptions() {
     renderPills('pills-cut', 'cut', opts.cut);
     renderPills('pills-color', 'color', opts.color);
     renderPills('pills-clarity', 'clarity', opts.clarity);
-    $('report-no').textContent = reportLine();
+    renderReportNo();
   } catch (e) {
     renderPills('pills-cut', 'cut', FALLBACK_OPTIONS.cut);
     renderPills('pills-color', 'color', FALLBACK_OPTIONS.color);
     renderPills('pills-clarity', 'clarity', FALLBACK_OPTIONS.clarity);
-    $('report-no').textContent = reportLine();
+    renderReportNo();
   }
 }
 
@@ -59,6 +59,12 @@ function reportLine() {
   const num = Math.floor(100000 + Math.random() * 899999);
   const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   return `Report No. ${num} · Issued ${date}`;
+}
+
+function renderReportNo() {
+  const el = $('report-no');
+  el.classList.add('live');
+  el.innerHTML = `<span class="dot"></span> ${reportLine()}`;
 }
 
 function initCaratSlider() {
